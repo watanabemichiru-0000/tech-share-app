@@ -1,3 +1,35 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+
 export default function Home() {
-  return <p>記事一覧はここに表示します。</p>;
+  const [articles, setArticles] = useState([]);
+
+  useEffect(() => {
+    fetch('http://localhost:3000/articles')
+      .then((res) => res.json())
+      .then((data) => setArticles(data));
+  }, []);
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {articles.map((article) => (
+        <Link
+          key={article.id}
+          to={`/articles/${article.id}`}
+          className="block bg-white p-6 rounded-lg shadow hover:shadow-md transition"
+        >
+          <h2 className="text-xl font-bold mb-2 text-gray-800">
+            {article.title}
+          </h2>
+          <p className="text-gray-500 text-sm mb-4">
+            {article.author} ・ {article.createdAt}
+          </p>
+          <p className="text-gray-600 line-clamp-3">{article.content}</p>
+        </Link>
+      ))}
+      {articles.length === 0 && (
+        <p className="text-gray-500">記事が見つかりません。</p>
+      )}
+    </div>
+  );
 }
