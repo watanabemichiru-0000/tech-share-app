@@ -13,6 +13,14 @@
       "content": "Tailwind CSSを使えば、HTML (JSX) から離れることなくスタイリングが完結します。\n\n* ユーティリティファースト\n* レスポンシブ対応が簡単\n* クラス名を考える手間が省ける",
       "author": "Front Engineer",
       "createdAt": "2026-05-15"
+    },
+    {
+      "title": "タイトルテスト（編集更新）",
+      "content": "#見出しテスト\n\n**太字テスト**\n\nテスト\nテスト\n\nテスト",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-15",
+      "id": "Lx68BekWQPI"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
