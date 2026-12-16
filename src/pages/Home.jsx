@@ -1,25 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useSearch } from "../hooks/useSearch";
 
 export default function Home() {
   const [articles, setArticles] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const { searchQuery, setSearchQuery, filteredArticles } = useSearch(articles);
 
   useEffect(() => {
     fetch("http://localhost:3000/articles")
       .then((res) => res.json())
       .then((data) => setArticles(data));
   }, []);
-
-  const lowerQuery = searchQuery.toLowerCase();
-
-  const filteredArticles = searchQuery
-    ? articles.filter(
-        (article) =>
-          article.title.toLowerCase().includes(lowerQuery) ||
-          article.content.toLowerCase().includes(lowerQuery),
-      )
-    : articles;
 
   return (
     <div>
