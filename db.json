@@ -28,6 +28,5 @@
       "createdAt": "2026-12-16",
       "id": "6oH-hoLEcD0"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
