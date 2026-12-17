@@ -10,6 +10,7 @@
   （※Renderの無料プランを利用しているため、初回アクセス時は読み込みに30秒ほどかかる場合があります）
 
 ## 画面
+<img width="1169" height="787" alt="アプリ画面スクリーンショット" src="https://github.com/user-attachments/assets/075e331b-d412-4ffe-8b71-d8ce860d44c3" />
 
 
 ## 技術スタック
