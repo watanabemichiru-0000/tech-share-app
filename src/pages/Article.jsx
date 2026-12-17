@@ -51,7 +51,7 @@ export default function Article() {
       </div>
 
       {/* react-markdownを使って描画 */}
-      <div className="prose max-w-none text-gray-800 leading-relaxed whitespace-pre-wrap">
+      <div className="markdown-body prose max-w-none text-gray-800 leading-relaxed whitespace-pre-wrap">
         <ReactMarkdown>{article.content}</ReactMarkdown>
       </div>
     </div>

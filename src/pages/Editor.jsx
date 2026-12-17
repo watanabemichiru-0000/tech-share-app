@@ -80,7 +80,7 @@ export default function Editor() {
           onChange={(e) => setContent(e.target.value)}
           className="flex-1 p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none font-mono"
         />
-        <div className="flex-1 p-4 border rounded-lg bg-white overflow-y-auto prose max-w-none">
+        <div className="markdown-body flex-1 p-4 border rounded-lg bg-white overflow-y-auto">
           {content ? (
             <ReactMarkdown>{content}</ReactMarkdown>
           ) : (
