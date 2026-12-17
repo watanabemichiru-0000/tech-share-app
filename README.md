@@ -1,16 +1,55 @@
-# React + Vite
+# TechShare - 技術記事共有アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 概要
+技術記事を投稿・閲覧・編集・検索できるWebアプリです。
+学んだ技術をMarkdown形式でアウトプットし、整理・共有する場として開発しました。
 
-Currently, two official plugins are available:
+## デモ
+- **公開URL**: https://tech-share-app-gamma.vercel.app
+- **バックエンドAPI**: https://tech-share-app-mvkr.onrender.com/articles
+  （※Render無料プランのため、初回アクセス時は読み込みに30秒ほどかかる場合があります）
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 画面
+![トップ画面のスクリーンショット]
 
-## React Compiler
+## 技術スタック
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 技術 | 選定理由 |
+| :--- | :--- |
+| React | コンポーネント単位でUIを整理し、Atomic Designに沿って再利用性を高めるため |
+| Vite | 高速な開発サーバーとビルド環境を構築するため |
+| Tailwind CSS | ユーティリティクラスで素早くスタイリングし、開発速度を上げるため |
+| React Router | SPA（シングルページアプリケーション）での自然なページ遷移を実現するため |
+| react-markdown | 技術記事をMarkdown形式で分かりやすくレンダリングするため |
+| json-server | バックエンド構築コストを抑え、フロントエンドからのREST API設計・通信に集中するため |
+| Vercel / Render | フロントエンドとバックエンドを役割ごとに分離して本番公開するため |
 
-## Expanding the ESLint configuration
+## 工夫したポイント
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Atomic Design によるコンポーネント設計**
+  `atoms / molecules / organisms / templates` にコンポーネントを分類し、`Layout.jsx` を共通テンプレートとして切り出しました。これにより、全ページで統一感のあるヘッダーを効率よく適用できました。
+- **カスタムフック (`useSearch`) へのロジック分離と最適化**
+  検索ロジックを `src/hooks/useSearch.js` に分離し、`useMemo` で記事一覧や検索ワードが変わらない限り再計算しないよう最適化しました。画面表示（`Home.jsx`）と計算処理の役割が明確になり、保守性と再利用性が高まりました。
+- **Context API によるグローバル状態管理**
+  ログイン状態を `AuthContext` で一元管理することで、Prop Drilling（バケツリレー）を防ぎ、ヘッダーや各ページ間で安全に認証状態を共有できるようにしました。
+- **環境変数による開発・本番環境の切り替え**
+  APIの接続先URLを `.env`（`VITE_API_URL`）で管理し、ローカル（`localhost:3000`）と本番（Render）をコード変更なしで切り替えられるようにしました。
+
+## ローカルでの起動方法
+
+```bash
+# リポジトリをクローン
+git clone [https://github.com/watanabemichiru-0000/tech-share-app.git](https://github.com/watanabemichiru-0000/tech-share-app.git)
+cd tech-share-app
+
+# 依存パッケージをインストール
+npm install
+
+# .env ファイルを作成してAPIのURLを設定
+# VITE_API_URL=http://localhost:3000
+
+# バックエンドサーバーを起動（別ターミナル）
+npm run server
+
+# フロントエンド開発サーバーを起動
+npm run dev
